@@ -68,3 +68,16 @@ MLflow Autolog permet d'enregistrer automatiquement les paramètres, les métriq
 Un avertissement a été affiché concernant les colonnes entières susceptibles de contenir des valeurs manquantes. MLflow recommande de convertir ces colonnes en `float64` lorsque cela est nécessaire afin d'éviter des problèmes de compatibilité lors de la prédiction.
 
 **Remarque :** les avertissements affichés concernant `pip` et la sérialisation `pickle` ne signifient pas que l'entraînement a échoué. Les trois expériences ainsi que le rechargement du meilleur modèle ont bien été exécutés.
+## TP4 : registry et API
+
+*Comment désigner le modèle à utiliser ?* Avec l'alias champion :
+models:/energy-model@champion désigne la version retenue, et on peut le déplacer
+vers une autre version sans modifier le code.
+
+*Comment une application utilise-t-elle le modèle ?* Elle envoie une requête
+POST /predict au format JSON et reçoit la consommation prévue en kWh. Les données
+invalides sont refusées avec le code 422.
+
+*Que se passe-t-il quand on change de champion ?* On déplace l'alias puis on
+redémarre l'API. Les applications clientes ne changent pas, tant que les champs
+envoyés restent les mêmes.
