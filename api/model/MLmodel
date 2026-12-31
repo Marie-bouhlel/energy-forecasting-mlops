@@ -6,7 +6,7 @@ flavors:
     loader_module: mlflow.sklearn
     model_path: model.pkl
     predict_fn: predict
-    python_version: 3.11.9
+    python_version: 3.11.1
   sklearn:
     code: null
     pickled_model: model.pkl
@@ -15,7 +15,7 @@ flavors:
     skops_trusted_types: null
 mlflow_version: 3.19.0
 model_id: null
-model_size_bytes: 442204
-model_uuid: 5cce41e6416044078f961014d54e2281
+model_size_bytes: 442194
+model_uuid: 22818e6437354ff98c3a412e903757ac
 prompts: null
-utc_time_created: '2026-12-30 16:22:55.798678'
+utc_time_created: '2026-12-31 16:37:40.436418'
