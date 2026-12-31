@@ -1,5 +1,5 @@
 from typing import Literal
-
+import os
 import mlflow
 import mlflow.sklearn
 import pandas as pd
@@ -8,9 +8,14 @@ from pydantic import BaseModel, Field
 
 app = FastAPI(title="API Consommation d'energie")
 
-# Le champion est chargé une seule fois, au démarrage
-mlflow.set_tracking_uri("sqlite:///mlflow.db")
-model = mlflow.sklearn.load_model("models:/energy-model@champion")
+# Configuration lue dans les variables d'environnement
+TRACKING_URI = os.getenv("MLFLOW_TRACKING_URI", "sqlite:///mlflow.db")
+MODEL_URI = os.getenv("MODEL_URI", "models:/energy-model@champion")
+
+# Le modèle est chargé une seule fois, au démarrage
+mlflow.set_tracking_uri(TRACKING_URI)
+model = mlflow.sklearn.load_model(MODEL_URI)
+print(f"Modele charge depuis : {MODEL_URI}")
 
 TYPES_JOUR = {"Ouvre": 0, "Samedi": 1, "Dimanche": 2}
 
