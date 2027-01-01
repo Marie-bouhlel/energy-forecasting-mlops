@@ -1,3 +1,4 @@
+name: energy-jenkins
 services:
   jenkins:
     build: .
@@ -12,3 +13,4 @@ services:
 
 volumes:
   jenkins-data:
+
